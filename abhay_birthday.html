@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Abhay!</title>
+<style>
+  :root{--bg:#071027;--accent:#ff6b6b;--muted:#9aa7bd;--glass:rgba(255,255,255,0.04);--round:14px;--depth:800px;}
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+  body{margin:0;background:linear-gradient(180deg,#050b1a 0%, #071a2b 60%);color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;perspective:var(--depth);}
+  .wrap{width:100%;max-width:920px}
+  header{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+  .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb677);display:flex;align-items:center;justify-content:center;font-weight:800;color:#081827;font-size:20px;box-shadow:0 12px 30px rgba(0,0,0,0.6);transition:transform .3s ease;}
+  h1{margin:0;font-size:28px}
+  .sub{color:var(--muted);margin-top:6px;font-size:14px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));padding:16px;border-radius:var(--round);box-shadow:0 18px 40px rgba(0,0,0,0.6);margin-bottom:12px;transition:transform .3s ease, box-shadow .3s ease;transform-style:preserve-3d;}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:14px}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}.logo{width:56px;height:56px}}
+  .count{font-size:32px;font-weight:700}
+  .small{font-size:13px;color:var(--muted)}
+  .btn{display:inline-block;padding:10px 14px;border-radius:12px;background:var(--accent);color:#081827;font-weight:700;text-decoration:none;cursor:pointer;border:none}
+  .muted-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer}
+  input, textarea, select {width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;outline:none}
+  label{display:block;margin-bottom:6px;font-size:13px;color:var(--muted)}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .messages{max-height:220px;overflow:auto;padding:8px;background:var(--glass);border-radius:10px}
+  .msg{padding:8px;border-radius:8px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));margin-bottom:8px}
+  .gallery{display:flex;gap:8px;flex-wrap:wrap}
+  .gallery img{width:120px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.5)}
+  .download-btn{background:transparent;border:1px dashed rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:var(--muted);cursor:pointer}
+  .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:40}
+  .modal .card{max-width:820px;width:92%}
+  .center{text-align:center}
+  .hidden{display:none}
+  .card:hover{transform:rotateY(6deg) rotateX(3deg) scale(1.03);box-shadow:0 26px 60px rgba(0,0,0,0.7);}
+  .logo:hover{transform:rotateY(-12deg) rotateX(6deg) scale(1.12);}
+.stage-title{font-size:42px;line-height:1;letter-spacing:-1px;margin:0;padding:6px 0;color:#fff;text-transform:none;font-weight:900;transform-style:preserve-3d;text-shadow:0 8px 30px rgba(255,107,107,0.12),0 4px 10px rgba(0,0,0,0.6);}
+.stage-title span{display:inline-block;transform:translateZ(40px) rotateX(-6deg);}
+/* balloons */
+.balloon-wrap{position:absolute;top:8px;right:14px;pointer-events:none;z-index:30;display:flex;flex-direction:column;gap:8px}
+.balloon{width:48px;height:64px;border-radius:50% 50% 50% 50%;background:linear-gradient(180deg,#ff8aa3,#ff4d6d);box-shadow:0 10px 30px rgba(255,77,109,0.18);transform-origin:center bottom;animation:floatUp 6s linear infinite;opacity:0.95}
+.balloon.small{width:34px;height:44px;animation-duration:5s}
+.balloon.blue{background:linear-gradient(180deg,#6fb3ff,#2b9eff)}
+.balloon.yellow{background:linear-gradient(180deg,#fff08a,#ffd24d)}
+.balloon.green{background:linear-gradient(180deg,#9effc9,#2ddf91)}
+@keyframes floatUp{0%{transform:translateY(10px) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}100%{transform:translateY(10px) rotate(-4deg)}}
+/* confetti canvas */
+#confetti-canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* subtle sparkle background */
+@keyframes twinkle{0%{opacity:0.15}50%{opacity:0.5}100%{opacity:0.15}}
+.sparkle{position:absolute;inset:0;z-index:1;background-image:radial-gradient(circle at 10% 20%, rgba(255,255,255,0.03), transparent 10%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.02), transparent 12%);mix-blend-mode:screen;animation:twinkle 8s infinite ease-in-out}
+.gift{width:140px;margin:0 auto;cursor:pointer;perspective:600px;position:relative}
+.gift .box{width:140px;height:110px;background:linear-gradient(180deg,#ff6b6b,#ff3b5c);border-radius:8px;position:relative;transform-style:preserve-3d;box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+.gift .ribbon{position:absolute;left:50%;top:0;transform:translateX(-50%);width:24px;height:110px;background:linear-gradient(180deg,#fff2f2,rgba(255,255,255,0.06));border-radius:6px}
+.gift .lid{position:absolute;left:0;right:0;top:-28px;height:36px;background:linear-gradient(180deg,#ffb2b2,#ff6b6b);border-radius:8px;transform-origin:center bottom;transition:transform 600ms cubic-bezier(.2,.9,.2,1);box-shadow:0 14px 30px rgba(0,0,0,0.5)}
+.gift.open .lid{transform:translateY(-48px) rotateX(-50deg) translateZ(40px)}
+.gift-hint{margin-top:8px;text-align:center}
+
+/* gift pulse when hovered */
+.gift:focus .box,.gift:hover .box{transform:translateZ(12px) rotateX(-6deg)}
+
+/* make surprise image pop */
+#surprise-image{transform-origin:center center;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+#surprise-modal .card.show-image #surprise-image{transform:scale(1.02) translateZ(40px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" id="logo">AB</div>
+    <div style="position:relative">
+      <h1 id="title" class="stage-title"><span>Happy Birthday — Abhay</span></h1>
+      <div class="sub" id="subtitle">Wishing you an amazing day — 23 November</div>
+    </div>
+    <div class="balloon-wrap" aria-hidden="true">
+      <div class="balloon" style="transform-origin:center bottom"></div>
+      <div class="balloon blue small"></div>
+      <div class="balloon yellow"></div>
+      <div class="balloon green small"></div>
+    </div>
+  </header>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="sparkle" aria-hidden="true"></div>
+
+  <div class="card grid">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="small">Countdown to Abhay's birthday</div>
+          <div class="count" id="countdown">00d 00:00:00</div>
+          <div class="small" id="date-display">Event: <strong id="event-date">—</strong></div>
+        </div>
+        <div style="text-align:right">
+          <div class="controls">
+            <div class="gift" id="gift" tabindex="0" role="button" aria-label="Open gift">
+            <div class="lid"></div>
+            <div class="box">
+              <div class="ribbon"></div>
+            </div>
+            <div class="gift-hint small">Click the gift to open</div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+      <div>
+        <label>Leave a message for <strong id="birthday-name">Abhay</strong></label>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input id="guest-name" placeholder="Your name (or anonymous)" />
+          <input id="guest-occasion" placeholder="Short title (e.g., 'From College')" />
+        </div>
+        <textarea id="guest-msg" placeholder="Type your loving, funny or epic message..." rows="3"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" id="add-msg">Add Message</button>
+          <button class="download-btn" id="clear-msgs">Clear messages</button>
+        </div>
+
+        <div class="messages" id="messages" style="margin-top:10px">
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div style="margin-bottom:12px" class="col">
+        <div class="small">RSVP</div>
+        <label>Name</label><input id="r-name" placeholder="Guest name" />
+        <label>Attending?</label>
+        <select id="r-attend"><option value="yes">Yes — I'll come</option><option value="no">No — Sorry</option><option value="maybe">Maybe</option></select>
+        <label>Notes</label><input id="r-note" placeholder="Dietary notes / message" />
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" id="rsvp-btn">Send RSVP</button>
+          <button class="download-btn" id="download-rsvps">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px;margin-top:8px">
+        <div class="small">Photo gallery (click to enlarge)</div>
+        <div class="gallery" id="gallery">
+          <img src="https://picsum.photos/seed/abhay1/400/300" alt="pic1" data-full="https://picsum.photos/seed/abhay1/1000/700">
+          <img src="https://picsum.photos/seed/abhay2/400/300" alt="pic2" data-full="https://picsum.photos/seed/abhay2/1000/700">
+          <img src="https://picsum.photos/seed/abhay3/400/300" alt="pic3" data-full="https://picsum.photos/seed/abhay3/1000/700">
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="image-url" placeholder="Add image URL and press +">
+          <button class="muted-btn" id="add-image">+</button>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;text-align:center" class="small">Tip: Replace gallery images with your photos or host on imgur / cloud storage.</div>
+    </aside>
+  </div>
+
+  <footer class="small">Temporary birthday page — open locally or deploy to GitHub Pages / Netlify.</footer>
+</div>
+
+<div id="surprise-modal" class="modal hidden" aria-hidden="true">
+  <div class="card center">
+    <img id="surprise-image" src="" alt="gift image" style="max-width:100%;height:auto;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.6)" />
+    <h2 id="surprise-title">SURPRISE!</h2>
+    <p id="surprise-text">Happy Birthday!</p>
+    <div style="margin-top:12px">
+      <button class="btn" id="close-surprise">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="img-modal" class="modal hidden" aria-hidden="true">
+  <div class="card" style="padding:0;overflow:hidden">
+    <img id="img-full" src="" alt="" style="width:100%;height:auto;display:block">
+    <div style="padding:12px;text-align:right">
+      <button class="muted-btn" id="img-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* CONFIG */
+const CONFIG = {
+  birthdayName: "Abhay",
+  shortTitle: "Happy Birthday!",
+  eventDateISO: "2025-11-23T00:01:00",
+  surpriseMessage: "Abhay — may your year be full of wins, laughs and great biryani! 🎂",
+  passwordEnabled: false,
+  passwordValue: "",
+  logoText: "AB",
+  musicSrc: "",
+  // image that appears when gift is opened (replace with your GitHub raw image URL after upload)
+  giftImage: "https://picsum.photos/seed/abhay-gift/1200/800",
+  giftGreeting: "Happy Birthday Abhay! 🎁"
+};
+
+document.getElementById('birthday-name').innerText = CONFIG.birthdayName;
+document.getElementById('title').innerText = `Happy Birthday — ${CONFIG.birthdayName}`;
+document.getElementById('subtitle').innerText = `Celebration: 23 November`;
+document.getElementById('logo').innerText = CONFIG.logoText;
+document.getElementById('event-date').innerText = new Date(CONFIG.eventDateISO).toLocaleString('en-IN');
+
+function updateCountdown(){
+  const now = new Date();
+  const ev = new Date(CONFIG.eventDateISO);
+  let diff = ev - now;
+  if(diff < 0){ document.getElementById('countdown').innerText = "It's party time!"; return; }
+  const days = Math.floor(diff / (1000*60*60*24));
+  diff -= days*(1000*60*60*24);
+  const hrs = String(Math.floor(diff/(1000*60*60))).padStart(2,'0');
+  diff -= hrs*(1000*60*60);
+  const mins = String(Math.floor(diff/(1000*60))).padStart(2,'0');
+  diff -= mins*(1000*60);
+  const secs = String(Math.floor(diff/1000)).padStart(2,'0');
+  document.getElementById('countdown').innerText = `${days}d ${hrs}:${mins}:${secs}`;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* Messages (localStorage) */
+const MSG_KEY = 'abhay_bd_messages_v1';
+function loadMessages(){ const raw = localStorage.getItem(MSG_KEY) || '[]'; try{return JSON.parse(raw)}catch(e){return []}}
+function saveMessages(arr){ localStorage.setItem(MSG_KEY, JSON.stringify(arr)); }
+function renderMessages(){ const box = document.getElementById('messages'); box.innerHTML=''; const arr = loadMessages(); if(arr.length===0){ box.innerHTML = '<div class="small" style="padding:8px;color:var(--muted)">No messages yet — be the first!</div>'; return; } arr.slice().reverse().forEach(m=>{ const el = document.createElement('div'); el.className='msg'; el.innerHTML = `<div style="font-weight:700">${escapeHtml(m.name||'Anonymous')} <span style="font-weight:400;color:var(--muted);font-size:12px"> — ${escapeHtml(m.title||'')}</span></div><div style="margin-top:6px">${escapeHtml(m.text)}</div><div style="font-size:11px;color:var(--muted);margin-top:6px">${new Date(m.time).toLocaleString('en-IN')}</div>`; box.appendChild(el); }); }
+
+document.getElementById('add-msg').addEventListener('click', ()=>{ const name = document.getElementById('guest-name').value.trim(); const title = document.getElementById('guest-occasion').value.trim(); const text = document.getElementById('guest-msg').value.trim(); if(!text){ alert('Please write a message.'); return; } const arr = loadMessages(); arr.push({name: name||'Anonymous', title, text, time: Date.now()}); saveMessages(arr); renderMessages(); document.getElementById('guest-name').value=''; document.getElementById('guest-occasion').value=''; document.getElementById('guest-msg').value=''; });
+
+document.getElementById('clear-msgs').addEventListener('click', ()=>{ if(!confirm('Clear all messages? This cannot be undone.')) return; saveMessages([]); renderMessages(); });
+renderMessages();
+
+/* RSVP */
+const RSVP_KEY = 'abhay_bd_rsvps_v1';
+function loadRSVP(){ try{return JSON.parse(localStorage.getItem(RSVP_KEY)||'[]')}catch(e){return []}}
+function saveRSVP(a){ localStorage.setItem(RSVP_KEY, JSON.stringify(a)); }
+
+document.getElementById('rsvp-btn').addEventListener('click', ()=>{ const name = document.getElementById('r-name').value.trim()||'Guest'; const attend = document.getElementById('r-attend').value; const note = document.getElementById('r-note').value.trim(); const arr = loadRSVP(); arr.push({name,attend,note,time:Date.now()}); saveRSVP(arr); alert('Thanks — RSVP saved locally.'); document.getElementById('r-name').value=''; document.getElementById('r-note').value=''; });
+
+document.getElementById('download-rsvps').addEventListener('click', ()=>{ const arr = loadRSVP(); if(arr.length===0){ alert('No RSVPs yet'); return; } const headers = ['name','attend','note','timestamp']; const rows = arr.map(r=>[r.name, r.attend, (r.note||''), new Date(r.time).toLocaleString('en-IN')]); const csv = [headers.join(','), ...rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""') }"`).join(','))].join('\n'); const blob = new Blob([csv], {type:'text/csv'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='rsvps.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); });
+
+/* Gallery */
+document.getElementById('add-image').addEventListener('click', ()=>{ const url = document.getElementById('image-url').value.trim(); if(!url) return alert('Paste an image URL first.'); const img = document.createElement('img'); img.src = url; img.alt='user'; img.dataset.full = url; img.style.width='120px'; img.style.height='80px'; img.style.objectFit='cover'; img.style.borderRadius='10px'; document.getElementById('gallery').appendChild(img); document.getElementById('image-url').value=''; });
+document.getElementById('gallery').addEventListener('click', (e)=>{ const t = e.target; if(t.tagName!=='IMG') return; const full = t.dataset.full || t.src; document.getElementById('img-full').src = full; showModal('img-modal'); });
+
+/* Modals */
+function showModal(id){ document.getElementById(id).classList.remove('hidden'); document.getElementById(id).setAttribute('aria-hidden','false'); }
+function hideModal(id){ document.getElementById(id).classList.add('hidden'); document.getElementById(id).setAttribute('aria-hidden','true'); }
+document.getElementById('img-close').addEventListener('click', ()=>hideModal('img-modal'));
+document.getElementById('close-surprise').addEventListener('click', ()=>hideModal('surprise-modal'));
+
+document.getElementById('open-surprise').addEventListener('click', ()=>{ document.getElementById('surprise-title').innerText = `SURPRISE — ${CONFIG.birthdayName}!`; document.getElementById('surprise-text').innerText = CONFIG.surpriseMessage; showModal('surprise-modal'); });
+
+document.addEventListener('click', (e)=>{ if(e.target.id === 'surprise-modal') hideModal('surprise-modal'); if(e.target.id==='img-modal') hideModal('img-modal'); });
+
+function escapeHtml(s){ return String(s).replace(/[&<>\"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+// initialise confetti and balloon interactions
+function random(min,max){return Math.random()*(max-min)+min}
+function initConfetti(){ const canvas = document.getElementById('confetti-canvas'); const ctx = canvas.getContext('2d'); let W, H, particles=[]; function resize(){W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight} window.addEventListener('resize', resize); resize(); function spawn(count){for(let i=0;i<count;i++){particles.push({x:random(0,W),y:random(-H,0),vx:random(-2,2),vy:random(2,6),r:random(6,12),color:["#ff6b6b","#ffd24d","#6fb3ff","#9effc9"][Math.floor(Math.random()*4)],rot:random(0,360),vr:random(-8,8)})}} function update(){ctx.clearRect(0,0,W,H); for(let p of particles){p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.rot+=p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle=p.color; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r); ctx.restore()} particles = particles.filter(p=>p.y < H+50); if(particles.length>0) requestAnimationFrame(update); }
+  return {burst:count=>{spawn(count); if(particles.length>0) update()}} }
+
+function initBalloons(){ const wrap = document.querySelector('.balloon-wrap'); // gentle random timing offsets
+wrap.querySelectorAll('.balloon').forEach((b,i)=>{b.style.animationDelay = (i*0.6)+'s';}); }
+
+const _confetti = initConfetti();
+initBalloons();
+// when surprise opens, burst confetti and add pop effect
+const giftEl = document.getElementById('gift');
+// open gift: animate lid, burst confetti, then show greeting image
+giftEl.addEventListener('click', ()=>{ if(giftEl.classList.contains('open')) return; giftEl.classList.add('open'); // small delay then reveal
+  setTimeout(()=>{
+    _confetti.burst(80);
+    const logo = document.getElementById('logo'); const title = document.querySelector('.stage-title span');
+    logo.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.2,.9,.2,1)'});
+    title.animate([{transform:'translateZ(40px) rotateX(-6deg)'},{transform:'translateZ(60px) rotateX(-2deg)'},{transform:'translateZ(40px) rotateX(-6deg)'}],{duration:700,easing:'cubic-bezier(.2,.9,.2,1)'});
+    document.querySelectorAll('.balloon').forEach((b,idx)=>{ b.animate([{transform:'translateY(0)'},{transform:'translateY(-60px)'},{transform:'translateY(0)'}],{duration:1000+idx*120,iterations:1}); });
+    // set image and text and open modal
+    const img = document.getElementById('surprise-image'); img.src = CONFIG.giftImage; document.getElementById('surprise-title').innerText = `SURPRISE — ${CONFIG.birthdayName}!`; document.getElementById('surprise-text').innerText = CONFIG.giftGreeting;
+    const modalCard = document.querySelector('#surprise-modal .card'); modalCard.classList.add('show-image'); showModal('surprise-modal');
+  }, 500);
+});
+
+// also allow keyboard open (Enter/Space)
+giftEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); giftEl.click(); } });
+  // also gently lift balloons
+  document.querySelectorAll('.balloon').forEach((b,idx)=>{ b.animate([{transform:'translateY(0)'},{transform:'translateY(-60px)'},{transform:'translateY(0)'}],{duration:1000+idx*120,iterations:1}); });
+  // show modal (existing handler will open it too)
+});
+
+console.log('Abhay birthday page ready. Edit CONFIG at top to customize.');
+</script>
+</body>
+</html>
